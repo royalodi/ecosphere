@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoSphere - Premium Carbon Audit & Green Habits Dashboard</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="eco-sphere-theme">
+
+    <!-- Top Navigation Sticky -->
+    <nav class="navbar navbar-dark pt-3 pb-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <span class="logo-accent-eco"><i class="fa-solid fa-seedling me-2"></i>ECO</span><span class="logo-light-eco">SPHERE</span>
+            </a>
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge status-badge-eco"><i class="fa-solid fa-leaf text-success-eco me-1 pulse-leaf"></i> Carbon Conscious</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container my-5">
+        
+        <!-- Header -->
+        <div class="row mb-5">
+            <div class="col-md-9">
+                <h1 class="welcome-text-eco">Act For The Planet</h1>
+                <p class="subtitle-text-eco">Audit your ecological footprint, adopt high-impact sustainable habits, and track your environmental milestones.</p>
+            </div>
+            <div class="col-md-3 text-md-end d-flex align-items-center justify-content-md-end mt-3 mt-md-0">
+                <button class="btn btn-reset-eco" id="btnResetDay"><i class="fa-solid fa-cloud-sun me-2"></i>Reset Daily Logs</button>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            
+            <!-- COLUMN 1: Carbon Footprint Calculator & Parameters -->
+            <div class="col-lg-4">
+                <div class="glass-card-eco h-100">
+                    <h3 class="card-title-eco"><i class="fa-solid fa-calculator text-success-eco me-2"></i>Carbon Footprint Audit</h3>
+                    <p class="card-desc-eco">Configure your lifestyle patterns to estimate your yearly CO2 emissions.</p>
+
+                    <div class="mb-4">
+                        <label class="form-label-eco d-flex justify-content-between">
+                            <span>Vehicle Travel (km/wk)</span>
+                            <span class="badge bg-success-eco-badge" id="travelLabel">150 km</span>
+                        </label>
+                        <input type="range" class="form-range" id="inputTravel" min="0" max="600" value="150" step="10">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label-eco d-flex justify-content-between">
+                            <span>Home Electricity (kWh/mo)</span>
+                            <span class="badge bg-success-eco-badge" id="electricityLabel">200 kWh</span>
+                        </label>
+                        <input type="range" class="form-range" id="inputElectricity" min="20" max="800" value="200" step="10">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label-eco d-flex justify-content-between">
+                            <span>Dietary Meat Intake</span>
+                            <span class="badge bg-success-eco-badge" id="dietLabel">Moderate</span>
+                        </label>
+                        <select class="form-select-eco" id="inputDiet">
+                            <option value="high">High Meat Consumption</option>
+                            <option value="moderate" selected>Moderate (Poultry/Fish)</option>
+                            <option value="low">Low (Vegetarian Diet)</option>
+                            <option value="vegan">Vegan (Zero Animals)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label-eco d-flex justify-content-between">
+                            <span>Shopping Packaging Habits</span>
+                            <span class="badge bg-success-eco-badge" id="shoppingLabel">Average</span>
+                        </label>
+                        <select class="form-select-eco" id="inputShopping">
+                            <option value="heavy">Heavy Packaged Goods</option>
+                            <option value="average" selected>Average (Mix of fresh/packaged)</option>
+                            <option value="minimal">Minimal / Bulk Buying</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-primary-eco w-100" id="btnCalculateEco"><i class="fa-solid fa-leaf me-2"></i>Audit Carbon Footprint</button>
+                </div>
+            </div>
+
+            <!-- COLUMN 2: Visual Chart & Audit Outcomes -->
+            <div class="col-lg-4">
+                <div class="glass-card-eco h-100 text-center d-flex flex-column justify-content-between">
+                    <div>
+                        <h3 class="card-title-eco text-start"><i class="fa-solid fa-chart-pie text-success-eco me-2"></i>Emissions Analysis</h3>
+                        <p class="card-desc-eco text-start">Dynamic breakdown of your estimated greenhouse gas impact.</p>
+
+                        <!-- SVG Segmented Bar Chart Dashboard -->
+                        <div class="my-4">
+                            <div class="chart-box-eco">
+                                <svg width="100%" height="150" id="emissionsSvgChart" style="background: rgba(0,0,0,0.2); border-radius: 12px;">
+                                    <!-- Dynamic elements drawn by JS -->
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Result numbers -->
+                        <div class="metric-outcome-box mb-4">
+                            <span class="metric-subtitle">YOUR CARBON SCORE</span>
+                            <div class="metric-value-wrapper">
+                                <span class="metric-value" id="co2OutputVal">4.2</span>
+                                <span class="metric-unit">tons CO2 / yr</span>
+                            </div>
+                            <div class="metric-status-badge mt-2" id="co2StatusText">Optimal Carbon Index</div>
+                        </div>
+                    </div>
+
+                    <div class="green-tip-box text-start">
+                        <div class="small-title-eco">Green Tip of the Day</div>
+                        <p class="small text-muted-eco mb-0" id="greenTipText">Switching to cold water washing for your clothes reduces washer energy consumption by up to 75%.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUMN 3: Daily Green Habits Checklist & Milestones -->
+            <div class="col-lg-4">
+                <div class="glass-card-eco h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <h3 class="card-title-eco"><i class="fa-solid fa-list-check text-success-eco me-2"></i>Eco Actions</h3>
+                        <p class="card-desc-eco">Earn eco-points by completing sustainable habits today.</p>
+
+                        <!-- Actions list -->
+                        <div class="list-group-eco mb-4" id="ecoActionsList">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Milestones badges -->
+                    <div class="pt-3 border-top-eco">
+                        <h4 class="card-subtitle-eco mb-3"><i class="fa-solid fa-medal text-success-eco me-2"></i>Carbon Milestones</h4>
+                        <div class="milestones-badge-grid" id="milestoneBadges">
+                            <!-- Dynamic achievements badges inside CSS -->
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-3 small">
+                            <span class="text-muted-eco">Eco-Points Earned:</span>
+                            <span class="fw-bold text-success-eco fs-6" id="ecoPointsVal">0 pts</span>
+                        </div>
+                        <button class="btn btn-outline-success btn-sm w-100 mt-3" id="btnExportEcoAudit"><i class="fa-solid fa-file-arrow-down me-2"></i>Export Carbon Audit (.txt)</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-4 text-muted-eco border-top-eco">
+        <p class="mb-0 small">EcoSphere • Responsive Environmental Footprint Audit</p>
+    </footer>
+
+    <!-- Bootstrap & Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
